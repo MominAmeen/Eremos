@@ -1,44 +1,34 @@
 # Eremos
 
-![Eremos](docs/banner2.png)
+[![Docs CI](https://github.com/EremosCore/Eremos/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/EremosCore/Eremos/actions/workflows/docs-ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Stars](https://img.shields.io/github/stars/EremosCore/Eremos?style=social)](https://github.com/EremosCore/Eremos/stargazers)
+[![Website](https://img.shields.io/badge/site-eremos.io-blue)](https://www.eremos.io/)
+[![X](https://img.shields.io/badge/follow-@EremosCore-black?logo=x)](https://twitter.com/EremosCore)
 
-**Autonomous swarm agents for early on-chain signal detection**
+---
 
-Eremos is a lightweight framework for deploying modular agents that monitor blockchain activity - tracking wallet clusters, mint patterns, and contract anomalies.
-Designed for devs who want low-noise, early signals embedded into their workflows.
+**Autonomous swarm agents for early on-chain signal detection in Solana.**  
+Track funding flows, detect deploy patterns, and surface actionable intelligence before the crowd.
 
 ---
 
 <p align="center">
-  <img src="docs/therontphd2.png" alt="Agent Theron" width="155"/><br/>
-  <em>Theron - Agent (000)</em>
+  <img src="docs/demo.gif" alt="Eremos in action" width="600"/>
 </p>
-
-**Meet Theron - Agent-000**  
-*The first deployed agent in the swarm. Passive. Pattern-sensitive.  
-Modular and extendable by design.*
-
-
-**Agent-001 Coming Soon** [Teaser](https://x.com/EremosCore/status/1949154939923833239)
 
 ---
 
 ## Features
 
-- **Modular Agents** - Scoped logic for detecting wallet activity, contract spawns, and anomalies  
-- **Signal Emission** - Structured signals for logging, alerting, or downstream use  
-- **Swarm Design** - Each agent operates independently with shared utilities  
-- **Extensible Core** - Plug in watchers, inference layers, or custom triggers  
-- **Minimal Output** - Log only what matters
-- **Launch Wallet Detection** - Agents can trace freshly funded wallets (e.g. from CEXs), track their contract interactions, and flag high-confidence deploys in real time
-- **Ghost Watcher** - Monitors long-dormant wallets that suddenly become active again. Useful for tracing old dev wallets or rug setups.
-
+- **Modular agents monitoring wallet clusters, mint patterns, and contract anomalies  
+- **Signal emission with confidence scoring for early, low-noise alerts  
+- **Swarm design: independent, extensible agents with shared utilities  
+- **Solana-optimized for high throughput and low latency  
 
 ---
 
 ## Example Signal
-
-An example signal emitted by an agent detecting a live token deployment:
 
 ```ts
 [agent-observer] → fresh funding detected from kraken (wallet: 6Yxk...P2M8) at 04:41:12Z
@@ -60,28 +50,16 @@ An example signal emitted by an agent detecting a live token deployment:
 
 ---
 
-## Signal Confidence
-
-Each emitted signal includes a `confidence` score (0-1) based on behavioral heuristics:
-- CEX-origin funding (e.g. Kraken, Coinbase)
-- Time between funding → deploy
-- Wallet linkage density (bundled activity)
-- Token metadata validation
-
-Confidence is computed via agent-side scoring and logged alongside the signal.
-
----
-
 ## Tech Stack
 
 - **Frontend:** Next.js, Tailwind CSS
 - **Backend:** Node.js (TypeScript-based agent runner)
 - **Language:** TypeScript (typed logic across agents, utils, and infra)
 - **Chain Layer:** RPC watchers, mempool filters, native triggers
-
+ 
 ---
 
-## Getting Started
+## Quick Start
 
 ```bash
 git clone https://github.com/EremosCore/Eremos.git
@@ -95,24 +73,23 @@ Set up your environment:
 cp .env.example .env.local
 npm run dev
 ```
-
 ---
 
-## Key Folders
+## Repo Structure
 
-- `/agents` - Agent templates + logic  
-- `/utils` - Shared signal/logging utilities  
-- `/types` - TypeScript interfaces + definitions  
-- `/scripts` - Bootstrap and dev scripts  
-- `/docs` - Swarm structure, architecture, & our artwork/official whitepaper
+- **/agents** – Agent templates and detection logic  
+- **/watchers** – Blockchain observers  
+- **/utils** – Shared utilities  
+- **/docs** – Whitepaper, architecture, and assets  
 
 ---
 
 ## Contributing
 
-We’re open to contributors.  
-If you are experienced in TypeScript and like agent-based systems, check `example.ts` and build your own observer.
-If you're a designer, artist, or just have ideas that fit the mythos - send us a DM on Twitter. [@EremosCore](https://x.com/EremosCore)
+We welcome contributions!  
+Fork the repo, make improvements, and open a pull request.  
+For design or conceptual ideas, reach out on Twitter [@EremosCore](https://twitter.com/EremosCore).
+
 
 ---
 
